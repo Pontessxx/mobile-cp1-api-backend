@@ -20,14 +20,14 @@ const users: User[] = [
     password: '1234',
     turma: '3ESPG',
     curso: 'Desenvolvimento Mobile',
-    foto: 'https://i.pravatar.cc/150?img=5',
+    foto: 'https://i.pravatar.cc/150?img=13',
   },
   {
     email: 'henrique@gmail.com',
     password: '123456',
     turma: '3ADS',
     curso: 'Engenharia de Software',
-    foto: 'https://i.pravatar.cc/150?img=15',
+    foto: 'https://i.pravatar.cc/150?img=3',
   },
 ];
 
