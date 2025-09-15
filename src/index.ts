@@ -30,6 +30,22 @@ const users: User[] = [
     foto: 'https://i.pravatar.cc/150?img=3',
   },
 ];
+const schedulePorTurma: Record<string, Record<string, string[]>> = {
+  "3ESPG": {
+    seg: ["Operationg System", "Testing Compliance & QA"],
+    ter: ["Cybersecurity", "Metaverso Digital Twins and Blockchain"],
+    qua: ["Mobile", "SOA"],
+    qui: ["C#", "IOT"],
+    sex: ["Nanno", "Nanno"],
+  },
+  "3ADS": {
+    seg: ["Banco de Dados", "Algoritmos"],
+    ter: ["DevOps", "Arquitetura de Computadores"],
+    qua: ["Engenharia de Software", "Cloud"],
+    qui: ["Análise de Sistemas", "POO"],
+    sex: ["Inovação", "Inovação"],
+  },
+};
 
 // ---- Healthcheck ----
 app.get('/health', (_req: Request, res: Response) => {
@@ -83,4 +99,13 @@ const PORT = process.env.PORT ? Number(process.env.PORT) : 3000;
 // 0.0.0.0 permite acesso por outros dispositivos da rede (celular com Expo Go)
 app.listen(PORT, '0.0.0.0', () => {
   console.log(`🚀 API rodando em http://0.0.0.0:${PORT}`);
+});
+
+app.get('/schedule/:email', (req: Request, res: Response) => {
+  const { email } = req.params;
+  const user = users.find(u => u.email === email.toLowerCase());
+  if (!user) return res.status(404).json({ error: 'Usuário não encontrado' });
+
+  const schedule = schedulePorTurma[user.turma] ?? {};
+  return res.json({ email: user.email, turma: user.turma, schedule });
 });
